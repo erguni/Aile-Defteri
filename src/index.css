@@ -148,3 +148,95 @@
   background-image: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
   transform: translateY(-0.5px);
 }
+
+/* Phone ergonomics: safe areas, stable scrolling, and controls that do not zoom on focus. */
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 4rem;
+  }
+
+  .app-canvas {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    background-attachment: scroll;
+  }
+
+  /* Keep the family name and primary action usable on narrow phone screens. */
+  .app-canvas > header {
+    gap: 0.5rem;
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .app-canvas > header > a {
+    max-width: 45vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .app-canvas > header > div > button {
+    min-height: 44px;
+    padding: 0.625rem 0.75rem;
+    font-size: 0;
+  }
+
+  .app-canvas > header > div > button::after {
+    content: "＋ Ekle";
+    font-size: 0.75rem;
+  }
+
+  .app-canvas > main {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .app-canvas > nav[aria-label="Mobil Alt Menü"] {
+    height: calc(4rem + env(safe-area-inset-bottom));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+    padding-bottom: calc(0.25rem + env(safe-area-inset-bottom));
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+  }
+
+  .app-canvas input,
+  .app-canvas select,
+  .app-canvas textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
