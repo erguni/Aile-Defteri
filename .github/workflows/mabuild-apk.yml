@@ -41,8 +41,8 @@ jobs:
           import type { CapacitorConfig } from '@capacitor/cli';
 
           const config: CapacitorConfig = {
-            appId: 'com.erguni.ailedefteri',
-            appName: 'Aile Defteri',
+appId: 'com.erguni.ailedefteri.yeni',
+appName: 'Aile Defteri Yeni',
             webDir: 'dist',
           };
 
