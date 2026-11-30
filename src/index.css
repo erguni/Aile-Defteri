@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Rich Atmospheric App Canvas & Theme Palettes */
+.app-canvas {
+  background-color: #f4f1ea;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 52%),
+    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.11) 0px, transparent 48%),
+    radial-gradient(at 50% 100%, rgba(20, 184, 166, 0.10) 0px, transparent 55%),
+    radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
+}
+
+.app-canvas[data-theme="ocean"] {
+  background-color: #eef6fb;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.16) 0px, transparent 52%),
+    radial-gradient(at 100% 0%, rgba(45, 212, 191, 0.14) 0px, transparent 48%),
+    radial-gradient(at 50% 100%, rgba(56, 189, 248, 0.12) 0px, transparent 55%),
+    radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.app-canvas[data-theme="sunset"] {
+  background-color: #faf3e8;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.16) 0px, transparent 52%),
+    radial-gradient(at 100% 0%, rgba(251, 113, 133, 0.12) 0px, transparent 48%),
+    radial-gradient(at 50% 100%, rgba(217, 119, 6, 0.10) 0px, transparent 55%),
+    radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.app-canvas[data-theme="royal"] {
+  background-color: #f1f3fa;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 52%),
+    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.11) 0px, transparent 48%),
+    radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.10) 0px, transparent 55%),
+    radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.app-canvas[data-theme="warm-paper"] {
+  background-color: #f3ede2;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(180, 142, 92, 0.12) 0px, transparent 55%),
+    radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 55%),
+    radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+}
+
+/* Elevated Warm Surfaces for Cards */
+.app-canvas .bg-white.rounded-2xl {
+  background-color: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(12px);
+  border-color: rgba(226, 232, 240, 0.9);
+  box-shadow:
+    0 12px 32px -10px rgba(15, 23, 42, 0.07),
+    0 2px 6px -1px rgba(15, 23, 42, 0.035),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Tactile 3D-Lite Buttons */
+.app-canvas button.bg-emerald-600,
+.app-canvas a.bg-emerald-600 {
+  background-image: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  box-shadow:
+    0 6px 16px -3px rgba(5, 150, 105, 0.38),
+    0 2px 4px -1px rgba(5, 150, 105, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.app-canvas button.bg-emerald-600:hover:not(:disabled),
+.app-canvas a.bg-emerald-600:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 20px -3px rgba(5, 150, 105, 0.45),
+    0 3px 6px -1px rgba(5, 150, 105, 0.25),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+.app-canvas button.bg-emerald-600:active:not(:disabled),
+.app-canvas a.bg-emerald-600:active {
+  transform: translateY(0.5px) scale(0.99);
+}
+
+.app-canvas button.bg-slate-900,
+.app-canvas a.bg-slate-900 {
+  background-image: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  box-shadow:
+    0 6px 16px -3px rgba(15, 23, 42, 0.32),
+    0 2px 4px -1px rgba(15, 23, 42, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.app-canvas button.bg-slate-900:hover:not(:disabled),
+.app-canvas a.bg-slate-900:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 20px -3px rgba(15, 23, 42, 0.4),
+    0 3px 6px -1px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+}
+
+.app-canvas button.bg-slate-900:active:not(:disabled),
+.app-canvas a.bg-slate-900:active {
+  transform: translateY(0.5px) scale(0.99);
+}
+
+.app-canvas button.bg-rose-600 {
+  background-image: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+  box-shadow:
+    0 6px 16px -3px rgba(225, 29, 72, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Soft Tactile Secondary Buttons */
+.app-canvas button.bg-slate-100 {
+  background-image: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  transition: all 150ms ease;
+}
+
+.app-canvas button.bg-slate-100:hover:not(:disabled) {
+  background-image: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  transform: translateY(-0.5px);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AileDefteri — Aile İçi Hesap ve Fatura Takibi",
+  "description": "Android uyumlu aile içi harcama ve hesap defteri. El ile harcama ekleyin veya fatura ve fişlerin fotoğrafını çekerek harcama adını ve tutarını otomatik kaydedin.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

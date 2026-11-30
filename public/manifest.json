@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "name": "AileDefteri — Aile İçi Hesap ve Fatura Takibi",
+  "short_name": "AileDefteri",
+  "description": "Android uyumlu aile içi harcama ve hesap defteri. El ile harcama ekleyin veya fatura ve fişlerin fotoğrafını çekerek harcama adını ve tutarını otomatik kaydedin.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
