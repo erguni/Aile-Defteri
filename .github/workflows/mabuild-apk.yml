@@ -37,10 +37,10 @@ jobs:
           cat > capacitor.config.ts <<'EOF'
           import type { CapacitorConfig } from '@capacitor/cli';
 
-          const config: CapacitorConfig = {          
-          name: aile-defteri-yeni-apk
-          path: aile-defteri-yeni.apk
-          if-no-files-found: error
+          const config: CapacitorConfig = {
+            appId: 'com.erguni.ailedefteri.yeni',
+            appName: 'Aile Defteri Yeni',
+            webDir: 'dist',
           };
 
           export default config;
@@ -69,5 +69,5 @@ jobs:
         with:
           name: aile-defteri-yeni-apk
           path: aile-defteri-yeni.apk
-          if-no-files
-
+          if-no-files-found: error
+          retention-days: 14
