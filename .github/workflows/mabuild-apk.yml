@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Aile Defteri APK
 
 on:
   push:
@@ -14,57 +14,60 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Depoyu indir
         uses: actions/checkout@v4
 
-      - name: Setup Bun
+      - name: Bun kur
         uses: oven-sh/setup-bun@v2
 
-      - name: Setup Java
+      - name: Java kur
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
 
-      - name: Install dependencies
+      - name: Bağımlılıkları kur
         run: bun install
 
-      - name: Build web app
-        run: bun run build
+      - name: Capacitor paketlerini kur
+        run: bun add @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
 
-      - name: Install Capacitor
-        run: bun add @capacitor/core @capacitor/cli @capacitor/android
-
-      - name: Create Capacitor config
+      - name: Capacitor ayar dosyasını oluştur
         run: |
           cat > capacitor.config.ts <<'EOF'
           import type { CapacitorConfig } from '@capacitor/cli';
 
           const config: CapacitorConfig = {
-appId: 'com.erguni.ailedefteri.yeni',
-appName: 'Aile Defteri Yeni',
+            appId: 'com.erguni.ailedefteri.yeni',
+            appName: 'Aile Defteri Yeni',
             webDir: 'dist',
           };
 
           export default config;
           EOF
 
-      - name: Create Android project
+      - name: Web uygulamasını derle
+        run: bun run build
+
+      - name: Android projesini oluştur
         run: bunx cap add android
 
-      - name: Sync Android project
+      - name: Android projesini eşitle
         run: bunx cap sync android
 
-      - name: Build debug APK
+      - name: APK oluştur
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: APK dosyasını adlandır
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk aile-defteri-yeni.apk
+
+      - name: APK dosyasını yükle
         uses: actions/upload-artifact@v4
         with:
-          name: aile-defteri-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
+          name: aile-defteri-yeni-apk
+          path: aile-defteri-yeni.apk
+          if-no-files
+
