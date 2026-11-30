@@ -25,12 +25,17 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          java-package: jdk
+          cache: gradle
 
       - name: Bağımlılıkları kur
         run: bun install
 
       - name: Capacitor paketlerini kur
         run: bun add @capacitor/core@7.4.3 @capacitor/cli@7.4.3 @capacitor/android@7.4.3
+
+      - name: Eski Capacitor ayarlarını temizle
+        run: rm -f capacitor.config.ts capacitor.config.js
 
       - name: Capacitor ayar dosyasını oluştur
         run: |
@@ -48,6 +53,28 @@ jobs:
       - name: Web uygulamasını derle
         run: bun run build
 
+      - name: Mevcut Android klasörünü temizle
+        run: rm -rf android
+
       - name: Android projesini oluştur
-        run: bunx
-
+        run: bunx cap add android
+
+      - name: Android projesini eşitle
+        run: bunx cap sync android
+
+      - name: APK oluştur
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK dosyasını adlandır
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk aile-defteri-yeni.apk
+
+      - name: APK dosyasını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: aile-defteri-yeni-apk
+          path: aile-defteri-yeni.apk
+          if-no-files-found: error
+          retention-days: 14
